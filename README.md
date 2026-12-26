@@ -77,12 +77,12 @@ The action processes completed check runs from Cloudflare Workers Builds and cre
 
 ### Environments
 
-| Branch | Environment | Production | Transient |
+| Build | Environment | Production | Transient |
 | --- | --- | --- | --- |
-| Production branch | `production-environment` | Yes | No |
-| Other branches | `preview-environment` | No | Yes |
+| Production branch without `Preview URL:` in the check run summary | `production-environment` | Yes | No |
+| Summary contains `Preview URL:`, or branch is not the production branch | `preview-environment` | No | Yes |
 
-The production branch determines the deployment type regardless of the environment name.
+The check run summary takes precedence over the branch when it contains `Preview URL:`. The environment name does not determine the deployment type.
 
 Deployments from multiple Workers share the same environments unless configured otherwise.
 

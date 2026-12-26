@@ -65,7 +65,7 @@ runs:
           *) exit 0 ;;
         esac
 
-        if [[ "$CHECK_BRANCH" == "$PRODUCTION_BRANCH" ]]; then
+        if [[ "$CHECK_BRANCH" == "$PRODUCTION_BRANCH" && "$CHECK_SUMMARY" != *'Preview URL:'* ]]; then
           environment=$PRODUCTION_ENVIRONMENT
           production=true
           transient=false
