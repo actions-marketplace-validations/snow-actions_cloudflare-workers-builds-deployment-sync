@@ -24,7 +24,7 @@ jobs:
     if: github.event.check_run.app.id == 85455
     runs-on: ubuntu-latest
     steps:
-      - uses: snow-actions/cloudflare-workers-builds-deployment-sync@v1.0.0
+      - uses: snow-actions/cloudflare-workers-builds-deployment-sync@v1.0.1
 ```
 
 The job filters check runs by the [Cloudflare Workers and Pages GitHub App](https://github.com/apps/cloudflare-workers-and-pages) ID (`85455`) to avoid starting a runner for unrelated checks.
@@ -48,7 +48,7 @@ All inputs are optional.
 ### Custom configuration
 
 ```yaml
-- uses: snow-actions/cloudflare-workers-builds-deployment-sync@v1.0.0
+- uses: snow-actions/cloudflare-workers-builds-deployment-sync@v1.0.1
   with:
     worker-name: my-worker
     production-branch: release
@@ -62,7 +62,7 @@ All inputs are optional.
 Set `preview-environment` to an empty string to skip syncing preview builds.
 
 ```yaml
-- uses: snow-actions/cloudflare-workers-builds-deployment-sync@v1.0.0
+- uses: snow-actions/cloudflare-workers-builds-deployment-sync@v1.0.1
   with:
     preview-environment: ''
 ```
