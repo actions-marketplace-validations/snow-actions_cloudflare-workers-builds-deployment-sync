@@ -106,3 +106,9 @@ Each processed check run creates a new deployment record.
 If no environment URL is available, it is omitted.
 
 The deployment log URL points to the Cloudflare Workers Builds details page.
+
+## Releasing
+
+Run the **Release** workflow manually on `main` and select a patch, minor, or major increment. It updates the README, pushes the release commit and version tag, and creates a GitHub Release with generated notes.
+
+If the workflow fails after pushing the README commit or tag, inspect `main`, the tags, and the release before retrying. Complete the missing tag or release manually as appropriate; do not rerun the workflow until the release state is consistent.
